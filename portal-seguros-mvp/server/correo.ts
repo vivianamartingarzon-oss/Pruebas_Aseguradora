@@ -32,7 +32,7 @@ export async function enviarCorreo(para: string, asunto: string, mensaje: string
   const base = process.env.URL ?? process.env.APP_URL ?? '';
   const link = enlace ? `${base}${enlace}` : base;
   const html = `<div style="font-family:Segoe UI,Arial,sans-serif;color:#1c2a23">
-    <div style="background:#0b2d5c;border-bottom:4px solid #f36f21;color:#fff;padding:12px 18px;font-weight:700">Seguros del Estado · Portal de Gestión</div>
+    <div style="background:#0b2d5c;border-bottom:4px solid #f36f21;color:#fff;padding:12px 18px;font-weight:700">${escHtml(process.env.VITE_MARCA_NOMBRE || 'Mi Aseguradora')} · Portal de Gestión</div>
     <div style="padding:18px"><h2 style="font-size:17px;margin:0 0 10px">${escHtml(asunto)}</h2>
     <p style="white-space:pre-line">${escHtml(mensaje)}</p>
     ${link ? `<p><a href="${escHtml(link)}" style="background:#0b2d5c;color:#fff;padding:8px 14px;border-radius:6px;text-decoration:none">Abrir en el portal</a></p>` : ''}
@@ -42,7 +42,7 @@ export async function enviarCorreo(para: string, asunto: string, mensaje: string
     headers: { authorization: `Bearer ${await tokenGraph()}`, 'content-type': 'application/json' },
     body: JSON.stringify({
       message: {
-        subject: `[Portal SdE] ${asunto}`,
+        subject: `[Portal] ${asunto}`,
         body: { contentType: 'HTML', content: html },
         toRecipients: [{ emailAddress: { address: para } }],
       },

@@ -125,6 +125,8 @@ igual al de Entra ID) o sembrando y luego desactivando los usuarios ficticios de
 | `GRAPH_TENANT_ID`, `GRAPH_CLIENT_ID`, `GRAPH_CLIENT_SECRET`, `GRAPH_SENDER` | Para correo | App con permiso `Mail.Send` (aplicación) restringido al buzón remitente |
 | `DATALAKE_EXPORT_URL`, `DATALAKE_TOKEN` | Para sincronizar | Export JSON del datalake (formato abajo) |
 | `SYNC_SECRET` | Para sincronizar | Protege la Background Function |
+| `VITE_MARCA_NOMBRE` | No | Nombre que se muestra en el portal y en los correos (por defecto "Mi Aseguradora"). Requiere volver a desplegar |
+| `VITE_MARCA_SUBTITULO` | No | Subtítulo bajo el nombre (por defecto "Portal de Gestión Técnica y Comercial") |
 
    Use valores distintos por contexto (Production / Deploy Previews) para apuntar cada uno a su base de Turso.
 4. Despliegue. Cada rama o PR genera un **Deploy Preview**; `main` publica a producción.

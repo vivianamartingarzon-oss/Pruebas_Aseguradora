@@ -15,7 +15,7 @@ interface Columna {
 
 async function libro(nombre: string, columnas: Columna[], filas: Record<string, unknown>[]) {
   const wb = new ExcelJS.Workbook();
-  wb.creator = 'Portal de Gestión · Seguros del Estado';
+  wb.creator = `Portal de Gestión · ${process.env.VITE_MARCA_NOMBRE || 'Mi Aseguradora'}`;
   wb.created = new Date();
   const ws = wb.addWorksheet(nombre, { views: [{ state: 'frozen', ySplit: 1 }] });
   ws.columns = columnas.map((c) => ({ header: c.header, key: c.key, width: c.width ?? 18, style: c.numFmt ? { numFmt: c.numFmt } : {} }));

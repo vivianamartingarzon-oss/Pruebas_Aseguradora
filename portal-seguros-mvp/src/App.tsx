@@ -9,6 +9,7 @@ import Renovaciones from './pages/Renovaciones';
 import SolicitudDetalle from './pages/SolicitudDetalle';
 import Solicitudes from './pages/Solicitudes';
 import Tablero from './pages/Tablero';
+import { MARCA } from './marca';
 import { puedeCrear, useSesion, veAdmin } from './sesion';
 
 export default function App() {
@@ -43,8 +44,8 @@ export default function App() {
           oficial
         </div>
         <div className="brand">
-          <b>Seguros del Estado</b>
-          <span>Portal de Gestión Técnica y Comercial</span>
+          <b>{MARCA.nombre}</b>
+          <span>{MARCA.subtitulo}</span>
         </div>
         <div className="who">
           <span className="portal-tag">Portal {yo.portal}</span>

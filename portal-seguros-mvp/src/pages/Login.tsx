@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useNavigate, useSearchParams } from 'react-router-dom';
 import { api } from '../api';
 import { MensajeError } from '../components/ui';
+import { MARCA } from '../marca';
 import { useSesion } from '../sesion';
 
 interface UsuarioDemo {
@@ -44,8 +45,8 @@ export default function Login() {
         <div className="detalle-head">
           <div className="logo" style={{ color: 'var(--g)', borderColor: 'var(--g)' }}>LOGO<br />oficial</div>
           <div>
-            <h1>Seguros del Estado</h1>
-            <div className="muted">Portal de Gestión Técnica y Comercial</div>
+            <h1>{MARCA.nombre}</h1>
+            <div className="muted">{MARCA.subtitulo}</div>
           </div>
         </div>
         <div className="franja" />
